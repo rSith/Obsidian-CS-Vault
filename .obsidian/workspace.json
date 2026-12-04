@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 423.8999938964844
+    "width": 423.8999938964844,
+    "collapsed": true
   },
   "right": {
     "id": "c7e9b299c8696c4f",
@@ -202,6 +203,11 @@
   },
   "active": "c373720e4dae36b6",
   "lastOpenFiles": [
+    "02. University/CMIS 3142 - Computational Methods/01. Lessons/06. LU and Cholesky/06.02 Cholesky Method.md",
+    "02. University/CMIS 3142 - Computational Methods/01. Lessons/06. LU and Cholesky/06.03 Cholesky Java Program.md",
+    "02. University/CMIS 3142 - Computational Methods/01. Lessons/06. LU and Cholesky/06.01 LU Decomposition.md",
+    "02. University/CMIS 3142 - Computational Methods/01. Lessons/06. LU and Cholesky/06.00 LU Decomposition and Cholesky.md",
+    "02. University/CMIS 3142 - Computational Methods/01. Lessons/07. Fixed Point Iteration/07.02 Newton-Raphson Method.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/07. Fixed Point Iteration/07.01 Fixed-Point Iteration.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/07. Fixed Point Iteration/07.00 Non-linear Equations - Fixed Point Iteration.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/08. Successive Over-Relaxation/08.02 SOR Java Program.md",
@@ -223,11 +229,6 @@
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/mid/01. Floating Point Numbers/01.08 Java Programs for IEEE 754.md",
     "02. University/CMIS 3153 - Advanced Database Systems/01. Lessons/01. Data Storage and File Organization/01.08 Hash Files and Collision Handling.md",
     "02. University/CMIS 3153 - Advanced Database Systems/01. Lessons/01. Data Storage and File Organization/01.02 Magnetic Disk Structure.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/01. Lessons/01. Data Storage and File Organization/01.01 Types of Storage and Memory Hierarchy.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/01. Lessons/01. Data Storage and File Organization/01.00 Data Storage and File Organization.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.1 - Disk Hardware and Memory vs Disk.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/01. Lessons/01. Data Storage and File Organization/01.05 Records, Blocking and File Allocation.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.4 - Records and File Calculations.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Claude outputs/CMIS3153_Past_Paper_QA_by_Lesson.pdf",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Exam Revision/CMIS3124_Past_Papers_and_Expected_Answers.pdf",
     "02. University/CMIS 3142 - Computational Methods/Exam Revision/CMIS3142_Past_Paper_Workbook.pdf",
