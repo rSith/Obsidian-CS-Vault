@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 423.8999938964844,
-    "collapsed": true
+    "width": 423.8999938964844
   },
   "right": {
     "id": "c7e9b299c8696c4f",
@@ -201,7 +200,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "c373720e4dae36b6",
+  "active": "0b09aa595b698eed",
   "lastOpenFiles": [
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/06. LU and Cholesky/06.02 Cholesky Method.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/06. LU and Cholesky/06.03 Cholesky Java Program.md",
