@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.2 - Wireless LAN Protocols and Standards.md",
+                "file": "02. University/CMIS 3114 - Data Communication & Computer Networks/01. Lessons/05. Network Layer/05.02 Datagram and Virtual-Circuit Networks.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "PP 04.2 - Wireless LAN Protocols and Standards"
+              "title": "05.02 Datagram and Virtual-Circuit Networks"
             }
           }
         ]
@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 423.8999938964844,
-    "collapsed": true
+    "width": 423.8999938964844
   },
   "right": {
     "id": "c7e9b299c8696c4f",
@@ -203,6 +202,10 @@
   },
   "active": "c373720e4dae36b6",
   "lastOpenFiles": [
+    "02. University/CMIS 3114 - Data Communication & Computer Networks/01. Lessons/05. Network Layer/05.03 Routing Algorithms and the Sink Tree.md",
+    "02. University/CMIS 3114 - Data Communication & Computer Networks/01. Lessons/05. Network Layer/05.04 Shortest Path Routing.md",
+    "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/03. Data Link Layer/PP 03.1 - DLL Functions and Framing.md",
+    "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.2 - Wireless LAN Protocols and Standards.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.1 - ALOHA, CSMA and Collision-Free Protocols.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/05. Network Layer/PP 05.4 - Network Design Scenarios.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/05. Network Layer/PP 05.3 - IP Addressing and Subnetting.md",
@@ -225,10 +228,6 @@
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/09. Finite Difference Method/09.00 Finite Difference Method.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/09. Finite Difference Method/09.04 Forward Difference Tables.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/09. Finite Difference Method/09.03 Second and Mixed Derivatives.md",
-    "02. University/CMIS 3142 - Computational Methods/01. Lessons/09. Finite Difference Method/09.02 First Derivative Differences and Truncation Error.md",
-    "02. University/CMIS 3142 - Computational Methods/01. Lessons/09. Finite Difference Method/09.01 Taylor Series and Discretisation.md",
-    "02. University/CMIS 3142 - Computational Methods/01. Lessons/03. Matrix Programming/03.03 Symmetric Matrix Storage.md",
-    "02. University/CMIS 3142 - Computational Methods/01. Lessons/03. Matrix Programming/03.01 Matrix Types and Vector Products.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Claude outputs/CMIS3153_Past_Paper_QA_by_Lesson.pdf",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Exam Revision/CMIS3124_Past_Papers_and_Expected_Answers.pdf",
     "02. University/CMIS 3142 - Computational Methods/Exam Revision/CMIS3142_Past_Paper_Workbook.pdf",
