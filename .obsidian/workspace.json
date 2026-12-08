@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.1 - ALOHA, CSMA and Collision-Free Protocols.md",
+                "file": "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.2 - Wireless LAN Protocols and Standards.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "PP 04.1 - ALOHA, CSMA and Collision-Free Protocols"
+              "title": "PP 04.2 - Wireless LAN Protocols and Standards"
             }
           }
         ]
@@ -203,6 +203,7 @@
   },
   "active": "c373720e4dae36b6",
   "lastOpenFiles": [
+    "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.1 - ALOHA, CSMA and Collision-Free Protocols.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/05. Network Layer/PP 05.4 - Network Design Scenarios.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/05. Network Layer/PP 05.3 - IP Addressing and Subnetting.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/05. Network Layer/PP 05.2 - Routing - Sink Tree, Flooding and Distance Vector.md",
@@ -228,7 +229,6 @@
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/09. Finite Difference Method/09.01 Taylor Series and Discretisation.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/03. Matrix Programming/03.03 Symmetric Matrix Storage.md",
     "02. University/CMIS 3142 - Computational Methods/01. Lessons/03. Matrix Programming/03.01 Matrix Types and Vector Products.md",
-    "02. University/CMIS 3142 - Computational Methods/01. Lessons/03. Matrix Programming/03.00 Matrix Programming.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Claude outputs/CMIS3153_Past_Paper_QA_by_Lesson.pdf",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Exam Revision/CMIS3124_Past_Papers_and_Expected_Answers.pdf",
     "02. University/CMIS 3142 - Computational Methods/Exam Revision/CMIS3142_Past_Paper_Workbook.pdf",
