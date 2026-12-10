@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.5 - B+ Tree Structure and Operations.md",
+                "file": "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.08 Web Application Architecture Components.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "PP 02.5 - B+ Tree Structure and Operations"
+              "title": "02.08 Web Application Architecture Components"
             }
           }
         ]
@@ -202,6 +202,10 @@
   },
   "active": "31bf312e24a6db40",
   "lastOpenFiles": [
+    "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.07 Web Services, XML and JSON.md",
+    "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.09 SPA, AJAX and Custom Development.md",
+    "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.06 Client-Server and Three-Tier Architecture.md",
+    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.5 - B+ Tree Structure and Operations.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.4 - Index Maintenance and B-Tree Range Queries.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.3 - Multilevel Indexes and Static vs Dynamic Trees.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.2 - Clustered vs Unclustered Indexes and Index Selection.md",
@@ -209,7 +213,6 @@
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02 - Indexing Structures.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.4 - Records and File Calculations.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.3 - Buffering and Sequential File Placement.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.5 - B+ Tree Structure and Operations.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.2 - Disk Performance and Access Time.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.1 - Disk Hardware and Memory vs Disk.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01 - Data Storage and File Organization.md",
@@ -227,9 +230,6 @@
     "02. University/CMIS 3114 - Data Communication & Computer Networks/01. Lessons/05. Network Layer/05.02 Datagram and Virtual-Circuit Networks.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/01. Lessons/05. Network Layer/05.03 Routing Algorithms and the Sink Tree.md",
     "02. University/CMIS 3114 - Data Communication & Computer Networks/01. Lessons/05. Network Layer/05.04 Shortest Path Routing.md",
-    "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.2 - Wireless LAN Protocols and Standards.md",
-    "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/04. MAC Sublayer/PP 04.1 - ALOHA, CSMA and Collision-Free Protocols.md",
-    "02. University/CMIS 3114 - Data Communication & Computer Networks/Past Papers/05. Network Layer/PP 05.4 - Network Design Scenarios.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Claude outputs/CMIS3153_Past_Paper_QA_by_Lesson.pdf",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Exam Revision/CMIS3124_Past_Papers_and_Expected_Answers.pdf",
     "02. University/CMIS 3142 - Computational Methods/Exam Revision/CMIS3142_Past_Paper_Workbook.pdf",
