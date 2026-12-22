@@ -217,6 +217,8 @@
   },
   "active": "22df401d115c6a4d",
   "lastOpenFiles": [
+    "05. Projects/ai-starter-template",
+    "05. Projects/New folder",
     "05. Projects/ai-starter-template/prompts/example/v1.yaml",
     "05. Projects/ai-starter-template/ai_core/__init__.py",
     "05. Projects/ai-starter-template/tests/test_prompt_loader.py",
@@ -226,8 +228,6 @@
     "05. Projects/ai-starter-template/tests/test_llm_client.py",
     "05. Projects/ai-starter-template/ai_core/security.py",
     "05. Projects/ai-starter-template/ai_core/prompt_loader.py",
-    "05. Projects/ai-starter-template/ai_core/llm_client.py",
-    "05. Projects/ai-starter-template/tests",
     "05. Projects/ai-starter-template/README.md",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Past Papers/PP 01 - Evolution of the Web.md",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Past Papers/Papers by Year.md",

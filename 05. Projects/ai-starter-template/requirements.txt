@@ -1,7 +1,0 @@
-# Runtime
-google-genai>=1.30      # official Google Gen AI SDK (Gemini API). Check PyPI for the latest.
-pydantic>=2.7           # data validation + JSON schema for structured output
-pyyaml>=6.0             # prompts-as-code (YAML prompt files)
-python-dotenv>=1.0      # loads .env into environment variables
-# Dev / test
-pytest>=8.0
