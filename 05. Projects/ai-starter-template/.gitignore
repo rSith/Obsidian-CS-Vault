@@ -1,0 +1,16 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# run outputs (keep the folder, not the data)
+runs/*
+!runs/.gitkeep
+*.sqlite3
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
