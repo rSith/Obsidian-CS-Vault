@@ -13,9 +13,9 @@ tags: [project, ml]
 
 ## Done when
 - [x] Repository created with folder structure, README and `.gitignore` (local repository done; GitHub repository created and pushed 2026-10-11, Step 0.7)
-- [ ] Virtual environment works from `requirements.txt`
-- [ ] Notes from at least 3 papers saved in `docs/literature.md`
-- [ ] Problem statement written
+- [x] Virtual environment works from `requirements.txt` (checked 2026-12-18: `pip check` finds no broken requirements; all 23 tests run in `.venv`)
+- [ ] Notes from at least 3 papers saved in `docs/literature.md` (2026-12-18: still only the reading queue; the last item keeping Phase 0 open)
+- [x] Problem statement written (2026-12-18, `docs/problem-statement.md`: written late, after Phase 8, so it states measured results; the template had been left empty)
 
 ---
 ## Step 0.1 — Check the plan against the real data sources

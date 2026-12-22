@@ -25,7 +25,7 @@ tags: [project, ml]
 
 ## Done when
 - [x] The pipeline runs end to end with one command (2026-11-13: `python -m src.pipeline`, 2 min 46 s)
-- [ ] A scheduled run has completed successfully at least twice (2026-11-13: one test start via Task Scheduler, result 0; first timed run Tue 17 Nov)
+- [ ] A scheduled run has completed successfully at least twice (2026-11-13: one test start via Task Scheduler, result 0; first timed run Tue 17 Nov **ok**; 1 Dec and 16 Dec failed, see Step 8.7)
 - [x] The app and database run in Docker and are deployed online (2026-11-13: Docker locally, both healthy; online on Vercel + Aiven PostgreSQL)
 - [x] All 25 districts are included
 - [x] The monitoring table records weekly error and a retraining flag (2026-11-13: `monitoring_error`)
@@ -230,3 +230,74 @@ with $e_i$ and $a_i$ the shares of training and recent values in each decile of 
 > [!success]- Answers
 > 1. It only reads: the downloads, model and forecasts run on the local PC, and `src/publish.py` copies the results online once a week. The app needs Flask, SQLAlchemy and a database driver, and the database is 8 MB.
 > 2. The dashboard's CSS, JavaScript and map file returned 404, so the page would have loaded without its map and chart.
+
+---
+## Step 8.7 — First month of scheduled runs, and the sleeping database
+> [!important] Goal
+> Check how the weekly schedule behaved on its own for a month, fix what broke, and make the pipeline say clearly what is wrong next time → [[08.01 Pipeline Scripts and Logging]] · [[08.04 Cloud Deployment Basics]].
+
+**What was done (2026-12-17 to 2026-12-18)**
+
+The log (`logs/pipeline.log`) and the task's history showed what had happened since 13 Nov:
+
+| Run | Result |
+|---|---|
+| Tue 17 Nov 07:00 | **ok**: published 75 forecasts (no new bulletin yet) |
+| 24 Nov, 8 Dec | no run: most likely the PC was off until the next Tuesday (the "run when available" setting only catches up the latest missed start) |
+| 1 Dec, 11:08 (catch-up) | local update ok (cases to 16 Nov), then **failed at publish**: Aiven host name not found |
+| 16 Dec, 18:25 (catch-up) | **failed at the first download**: no internet when the laptop woke |
+
+On 17 Dec the live site loaded but every API call answered **503 "database unavailable"**, and the Aiven host name gave "Non-existent domain": the **free Aiven service had been powered off**, most likely for being idle (the host name disappears while it is off). The user found it powered off in the console and powered it on on 18 Dec.
+
+Two changes to the pipeline:
+1. **`wait_for_internet()`**: before the first step, try to resolve the weather API's host; if that fails, wait 10 minutes and try again, 4 tries in all.
+2. **`publish.check_online()`** runs before the first step. It checks, from cheapest to dearest, DNS → TCP port → log in and `SELECT 1`, and returns a sentence for whichever failed. If it fails, the local steps still run, **publishing is skipped**, and the run ends as **`partial`** with **exit code 2** (1 stays "failed").
+
+```python
+online_problem = publish.check_online()
+if online_problem:
+    log.warning("Publishing will be skipped: %s", online_problem)
+...
+return 2 if online_problem else 0   # 2 = local update done, online site not updated
+```
+
+Also wrote `docs/problem-statement.md` (it was still the Phase 0 template).
+
+**Checked (2026-12-18)**
+
+| Check | Result |
+|---|---|
+| `pytest` | 23 pass (4 new: not set up → None; unknown host → "not found" and no password in the message; the wait gives up after 3 tries with 2 waits; localhost resolves) |
+| `check_online()` against the real `.env` | "online database host ... not found ... power it on in console.aiven.io" |
+| Full run by hand | **partial, exit 2**: cases to the week of **30 Nov**; 6 Warning, 13 Watch, 6 Normal; publish skipped with the reason in the log |
+| Monitoring | 4-week MAE for 30 Nov 46.0; **8-week MAE 27.7** vs test 26.3 (flag at 1.3 × 26.3 = 34.2, so off, but rising). Drift: cases 0.63 major, **rain 0.39 major (new; stable in November)**, humidity 0.03 stable |
+
+**Why this way**
+- **Check the outside service first, not last.** On 1 Dec twenty minutes of work ran before the publish step found the database gone, and the log showed a driver traceback. A check at the start costs a second and gives a sentence with the fix in it.
+- **One check per layer**, because each failure has a different fix: name not found → service off or deleted; port not answering → network or outage; login refused → password changed.
+- **`partial` is not `failed`.** The local database and forecasts were up to date; calling that a failure hides what did work. A separate exit code still shows in Task Scheduler that something needs a person.
+- **Retry inside the script**, not in Task Scheduler: Task Scheduler's "restart on failure" is for a task that cannot start, not for a script that exits with an error code.
+
+**Problems and fixes**
+
+| Problem | What was tried | Fix |
+|---|---|---|
+| Live site 503 for weeks without anyone noticing | — | Pipeline checks the online database first and says so in words. (Still nothing *tells* the user; a notice is future work.) |
+| 16 Dec run lost to a short network drop | — | `wait_for_internet()`: up to 30 minutes of retries |
+| After power-on, the host name still did not resolve after 20 minutes (Google DNS too) | Flushed the Windows DNS cache; checked against 8.8.8.8 every 30 s for 20 min; tried to open the Aiven console in Chrome, but that browser was not signed in | **Open**: check the service state in the console; if it shows a new Service URI, update `.env` and Vercel's `DATABASE_URL`, then `python -m src.publish` (with `--backfill` if the database came back empty) |
+
+> [!tip] What to remember
+> - A free cloud service can be switched off without warning. Check outside services at the **start** of a run, and say what to do.
+> - Record a half-success as half: `partial` with its own exit code, not `failed`.
+> - A schedule on a laptop needs slack: catch up when it wakes, and wait for the network.
+> - Monitoring the model is not enough; also check the parts it depends on (database, data sources, the live site).
+
+**Check yourself**
+1. Why does `check_online()` test DNS, then the TCP port, then a login, instead of only trying to log in?
+2. The run on 18 Dec ended with exit code 2. What does that tell you, and what does it not tell you?
+3. Why did the 24 Nov run never happen, even though the task has "run as soon as possible after a missed start"?
+
+> [!success]- Answers
+> 1. A login attempt fails in all three cases with a long driver error. Testing layer by layer tells you which one failed, and each has a different fix: service off or deleted, network blocked, or wrong password.
+> 2. That the local update (downloads, weekly table, forecasts, monitoring) finished, but the online site was **not** updated. It does not say why; the reason is in the log line "Publishing will be skipped: ...".
+> 3. The setting catches up only the most recent missed start, once the PC is on. The PC was most likely off from 17 Nov until after 1 Dec 07:00, so there was nothing to catch up until the 1 Dec start, which then ran once at 11:08.

@@ -1,6 +1,6 @@
 ---
 type: project
-stage: planning
+stage: building
 repo: https://github.com/rSith/dengue-early-warning
 tags: [project, ml, web]
 ---
@@ -72,3 +72,4 @@ General concepts are explained once, in `04. Concepts`. The project notes link t
 - 2026-11-13: weekly task registered (Tuesday 07:00, test run result 0); app and MySQL running in Docker (both healthy, same alerts); online plan Render + Aiven PostgreSQL (free MySQL hosting retired), `src/publish.py` added; waiting for the user's accounts (Phase 08, Step 8.5).
 - 2026-11-13: **online**: https://dengue-early-warning.vercel.app (Vercel Hobby + Aiven PostgreSQL, identical to local MySQL; Render dropped because its free plan wanted a card). The Tuesday pipeline publishes to it (Phase 08, Step 8.6).
 - 2026-11-13: session review written: [[Dengue Early-Warning - Session Review 2026-11-13]] (everything done today, lessons, mistakes, commands, self-test).
+- 2026-12-18: first month of scheduled runs checked (Phase 08, Step 8.7): 17 Nov published; 1 Dec failed to publish and 16 Dec failed with no internet; live site 503 because the free Aiven service had been powered off. Pipeline now waits for the internet, checks the online database first and ends `partial` (exit 2) when only publishing fails; 23 tests pass. Local data to the week of 30 Nov (6 Warning, 13 Watch, 6 Normal); rain drift now major. Problem statement written. Aiven powered on by the user, host name not back yet, so the site is not updated.
