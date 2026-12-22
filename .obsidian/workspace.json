@@ -25,14 +25,17 @@
             "id": "22df401d115c6a4d",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "02. University/CMIS 3134 - Computer Architecture & Compiler Design/01. Lessons/05. Moore and Mealy Machines/05.00 Moore and Mealy Machines.md",
-                "mode": "source",
-                "source": false
+                "file": "Untitled.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
               },
-              "icon": "lucide-file",
-              "title": "05.00 Moore and Mealy Machines"
+              "icon": "lucide-layout-dashboard",
+              "title": "Untitled"
             }
           }
         ],
@@ -217,6 +220,10 @@
   },
   "active": "22df401d115c6a4d",
   "lastOpenFiles": [
+    "Untitled.canvas",
+    "02. University/CMIS 3134 - Computer Architecture & Compiler Design/01. Lessons/05. Moore and Mealy Machines/05.00 Moore and Mealy Machines.md",
+    "08.ChatGPT/Projects",
+    "08.ChatGPT",
     "05. Projects/ai-starter-template/requirements.txt",
     "05. Projects/ai-starter-template",
     "05. Projects/New folder",
@@ -225,9 +232,6 @@
     "05. Projects/ai-starter-template/tests/test_prompt_loader.py",
     "05. Projects/ai-starter-template/tests/test_security.py",
     "05. Projects/ai-starter-template/ai_core/testing.py",
-    "05. Projects/ai-starter-template/prompts/example",
-    "05. Projects/ai-starter-template/tests/test_llm_client.py",
-    "05. Projects/ai-starter-template/ai_core/security.py",
     "05. Projects/ai-starter-template/README.md",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Past Papers/PP 01 - Evolution of the Web.md",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/Past Papers/Papers by Year.md",
@@ -252,7 +256,6 @@
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.3 - Buffering and Sequential File Placement.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.2 - Disk Performance and Access Time.md",
     "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01.1 - Disk Hardware and Memory vs Disk.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/01. Data Storage and File Organization/PP 01 - Data Storage and File Organization.md",
     "03. Self-Study/ML Specialization/_assets/c1w1_supervised_vs_unsupervised.png",
     "03. Self-Study/ML Specialization/_assets/c1w1_linear_regression_model.png",
     "03. Self-Study/ML Specialization/_assets/c1w1_learning_rate.png",
