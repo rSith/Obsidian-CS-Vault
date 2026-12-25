@@ -318,3 +318,54 @@ r = g["log_cases_detr"].corr(g["rain8_detr"].shift(lag))      # one district, on
 > 1. Temperature and dengue both rose from 2007 to 2026, so their anomalies correlate a little at every lag, including 0. The curve was flat across lags; after removing a 52-week rolling mean the same-week correlation fell to 0.01.
 > 2. That rain falls 5–12 weeks before the cases. When forecasting 4–8 weeks ahead, most of it has already fallen at forecast time, so it can be used as an input without guessing future weather.
 > 3. "Same as recent weeks" (persistence) and "same as this time of year" (seasonal), from finding 3: autocorrelation is 0.72 at 8 weeks and 0.41 at 52.
+
+---
+## Step 2.5 — Seven more wrong weeks of 2026 repaired
+> [!important] Goal
+> Find out why Kandy's chart showed impossible drops in June and August–September 2026, before redesigning the chart that shows them.
+
+**What was done (2026-12-24)**
+- Traced the odd numbers back step by step: chart → API → database → `weekly.csv` → parser → the PDF itself. **The PDFs really print these numbers.** Our parser and the rescaling from Step 2.1 were both correct.
+- Compared every 2026 WER week with the Dengue Control Unit bulletin for the same week, unit by unit. Seven weeks are wrong as printed, on top of the week of 30 March already repaired in Step 2.2:
+
+| Week from | What is wrong |
+|---|---|
+| 8 Jun | Numbers printed in the wrong districts (Colombo 20, Matale 889; the Control Unit has 1,201 and 28) |
+| 15 Jun | All 26 rows repeat the week after |
+| 17 Aug – 14 Sep (5 weeks) | Printed when only 18–55 % of reports had arrived (normally 90 % or more) |
+
+- These weeks now use the Control Unit count times the district factor from Step 2.1. The list, with a reason for each week, is in `src/repairs.py`; the chart marks them with hollow dots.
+
+**Checked**: a comparison of every stored alert and 11,850 forecast rows before and after is **identical**. Only the seven repaired case weeks differ, and `source_factors.csv` did not change.
+
+**Why this way**
+- **Why did it appear only now?** The WER site came back on 1 December. The rule "prefer WER when both exist" then replaced good Control Unit numbers with bad WER ones.
+- **Replace, do not delete.** A second official count exists for each of these weeks, so there is no need to leave a gap or to guess.
+- **It matters later, not today.** Today's forecasts do not use these weeks. Left alone, they would have pulled down the alert lines for August–October 2027.
+
+```python
+# src/repairs.py: first day of the week -> reason
+REPLACED_WEEKS = {
+    "2026-06-08": SCRAMBLED,
+    "2026-06-15": REPEATED,
+    "2026-08-17": LATE,   # ... and four more
+}
+```
+
+> [!warning] Still open
+> The list is made by hand. A future bad WER issue would again replace a good count without any warning. An automatic check (WER against the Control Unit, or the bulletin's own "timeliness" column) would close this.
+
+> [!tip] What to remember
+> - Follow a strange number back to its source before fixing it. The first suspect (our own code) was innocent.
+> - A rule such as "prefer source A" also needs a check that source A is good *this week*.
+> - An official, printed number can still be wrong. A second source is what shows it.
+
+**Check yourself**
+1. How was it shown that the parser was not to blame?
+2. Why did correct numbers become wrong on 1 December, with no code change?
+3. How do we know the repair did not change today's forecasts?
+
+> [!success]- Answers
+> 1. The same numbers are printed in the PDF.
+> 2. The WER site came back, and the rule "prefer WER" replaced the Control Unit counts with the wrong WER ones.
+> 3. All alerts and 11,850 forecast rows were saved before and compared after: identical.

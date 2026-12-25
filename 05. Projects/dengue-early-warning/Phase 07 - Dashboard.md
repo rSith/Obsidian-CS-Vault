@@ -208,3 +208,63 @@ Fix: the map, legend and chart lines got their own darker colours (`--watch-fill
 > - Leaflet draws in panes: tiles, then shapes (overlay pane), then markers. Put text that must stay readable in a higher pane.
 > - Labels on a map should not catch clicks meant for the shapes beneath them.
 > - Check label collisions by measuring boxes, not only by eye.
+
+---
+## Step 7.4 — Dashboard redesign: understand it in 10 seconds
+> [!important] Goal
+> Health staff, examiners and the public should answer in 10 seconds: **where is the risk, how sure are we, and how old is the data?** The model, forecasts and alert rules stay exactly as they are.
+
+**What was done (2026-12-24)**, on the git branch `dashboard-ux`, one commit per group
+
+| Group | What changed | Why (the short answer for the viva) |
+|---|---|---|
+| **1. Understanding** | "6 of 25 districts are at Warning" and their names come first. Plain words, the data's age in days, the levels explained, a note when certainty is low | The most important answer should be read first, without scrolling or knowing the terms |
+| **2. Map** | The whole country fits at every size and after resizing. Patterns as well as colours. Search by name. The address holds the district (`?district=Kandy&horizon=4`) | People look for *their* district. Patterns work without colour. A view can be shared as a link |
+| **3. Chart** | Opens on 3 months, with buttons for 1 year and all. The scale fits the cases; "Show full range" shows the rest. Legend buttons hide lines. The numbers are also a table | Before, one tall band squeezed the real cases flat. Show what the reader asked first and the rest on request |
+| **4. Phones and access** | Finder and forecast before the map, a table that fits, skip link, focus ring, clear error messages, a note for old data | Many people will open it on a phone, and some use a keyboard or a screen reader |
+
+**When is certainty "low"?** When the likely range runs all the way from Normal to Warning. That is true for 15 of 25 districts at 4 weeks. A rule on the *width* of the range would not work: the model's range is a constant ratio, so its upper end is at least 7.6 times its lower end in every district.
+
+```python
+# app/api.py: the range starts below the Watch line and ends above the Warning line
+def low_certainty(row): ...
+```
+
+**Checked**
+
+| Check | Result |
+|---|---|
+| Forecasts and alerts before and after | Identical (all alerts, 11,850 rows) |
+| Tests | 31 passed |
+| 375, 684 and 1280 px | All 25 districts visible, no sideways page scroll (also none at 320 px, which is 400 % zoom on a laptop) |
+| axe (WCAG 2.2 AA), 375 and 1280 px | 0 violations |
+| Text contrast, 278 texts outside the map | None below 4.5:1 |
+| Keyboard | Every stop has a visible ring; choosing a district moves to its heading |
+| Alerts, map or chart fail to load; old data | Each shows its own message and a way to continue |
+
+**Not checked:** a real phone, a real screen reader, Firefox and Safari, the Docker build, the live site. The test with one non-technical person is **still open**, so Phase 7 is not done.
+
+**Problems and fixes**
+
+| Problem | What was tried | Fix |
+|---|---|---|
+| Galle, Matara, Hambantota and Jaffna were cut off | Loading at each size: all fine | It happened only after *resizing* the window. The map now fits the country again when its box changes size |
+| Map crashed into its own error message while adding names | — | Leaflet creates shapes and labels on the page only after the map has a view. Call `fitBounds` first |
+| The district cards for phones made the page 5,492 px tall | Cards, as first sketched | A four-column table that fits; page 4,386 px |
+| The error box kept its old pink style and the CSS had 48 lines twice | Looked at the screenshot of the failure state, not only at the test result | A scripted edit had matched the first `:focus-visible`, not the one meant. Duplicate removed and all checks run again |
+
+> [!tip] What to remember
+> - Test a map after a *resize*, not only after loading.
+> - Automatic accessibility tests find only part of the problems. Keyboard, screenshots and real people find others.
+> - When replacing text with a script, make sure the search text occurs only once.
+> - Save the numbers before a redesign and compare after it. "I did not touch the forecasts" is then a fact, not a promise.
+
+**Check yourself**
+1. Why can the width of the range not show which districts are uncertain?
+2. Nuwara Eliya is at Warning with 24 cases and Colombo at Watch with 599. How would you explain that to an examiner?
+3. Why does the map use patterns when the colours already passed the contrast check?
+
+> [!success]- Answers
+> 1. The range is a constant ratio in this model, so it is about equally wide, relative to the forecast, everywhere. What differs is whether it crosses the alert lines.
+> 2. A level compares a district with its own usual range for the time of year, not with other districts.
+> 3. Contrast helps, but some people cannot tell the colours apart, and pages get printed in grey. A pattern gives the level without any colour.

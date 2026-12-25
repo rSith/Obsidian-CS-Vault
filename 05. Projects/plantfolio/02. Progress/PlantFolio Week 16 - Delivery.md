@@ -195,3 +195,49 @@ html:has(body.has-bottom-bar) {
 - How: two empty `<div class="landing-margin">` placed `absolute` against `<body>`, as tall as the page. `background-size: cover` makes the picture as tall as the page, `background-position: left bottom` shows its leafy outer edge, and `mask-image: linear-gradient(...)` fades it out towards the content. The hero (`z-index: 2`) lies on top, so the leaves start below it.
 - Narrower screens hide the strips (`display: none`): the margins would be too thin to show leaves.
 - **Removed the same day** (revert `ab7fd31`): seen in the browser, I didn't like the look, so the strips, CSS and both images were taken out with `git revert`. The landing page is back to how it was after `2ae9cf6`. Lesson: `git revert` undoes a commit with a new commit, so the history still shows what was tried.
+
+### Step 16.4 — UI upgrade, Phase 1: the windowsill, page motion and a faster landing page
+
+> [!important] Goal
+> **UI upgrade (no Task Sheet ID yet).** My brief: living plants, a 3D hero and page motion, built in phases. Phase 1 is the new look, the landing page, the Sign up / Log in picture and the motion rules. I chose the "windowsill" design.
+
+**What was done** (24 Dec 2026, branch `feature/ui-living-plants`)
+- `a935e67` **New look for the whole site:** green palette, the Yaldevi font (made in Sri Lanka), names for every motion speed, and `<html data-time="morning|day|evening">`.
+- `cef7fe0` **Motion:** pages fade into each other; popups, menus and toasts arrive and leave softly. The scroll reveal from step 16.2 is **removed**: text must not hide until you scroll.
+- `a9df03d` **Landing page:** a potted monstera on a windowsill, lit by the time of day, real counts in one sentence, and a **Pause motion** button that remembers the choice.
+- `637eecc` **Sign up / Log in:** the invented member quote is gone; the panel shows a real entry from a public plant's story.
+- `3820163` `width` and `height` on every image, and "1 collection" instead of "1 collections".
+
+**Why this way**
+- **Honest samples:** the landing page uses only healthy public plants, and an AI result appears only with the photo of its own plant.
+- **The server picks the time of day**, so the wall has the right colour from the first moment and never flashes.
+- **Tokens first:** colours and speeds live in `variables.css`, so one file changes the look of the site.
+
+**The lines that matter**
+```css
+[data-motion] .hero-sway { animation: hero-sway 7s ease-in-out infinite; }   /* landing.js adds data-motion after loading */
+[data-motion="off"] .hero-sway { animation-play-state: paused; }
+```
+
+**Problems and fixes**
+- **The new landing page was slower at first:** Lighthouse mobile fell from 84 to 66. My first guess, the sway, was not the main cause: switching it off changed nothing. Hiding the plant gave 97. The leaves were one very detailed SVG, drawn twice, with a live blur for the shadow. Saved as WebP pictures (51 KB, 29 KB for phones, 7 KB for the shadow) they look the same.
+- The score still jumped between 72 and 97 because the sway started during loading. It now starts 1.5 seconds after it.
+- **Result:** landing 97–98 in five of six runs, LCP 2.0–2.2 s (it was 3.6 s). One run gave 55 after a very long wait, probably Google Fonts; not proven. Community 89 (was 88), plant profile 94 (was 90). Accessibility 100 on all three.
+- The labels on the plant ran into the edge at 1024 px; the second line of each label now shows from 1240 px.
+
+**Not tested yet:** Firefox (not installed here) and a real phone.
+
+> [!tip] What to remember
+> - Measure, change one thing, measure again. A guess about speed is often wrong.
+> - A detailed SVG is small to download but can be slow to draw; a WebP is the opposite.
+> - Anything that moves by itself needs a way to stop it.
+
+**Check yourself**
+1. Why did the landing page get faster when the SVG became a WebP, although the WebP is not a smaller download?
+2. Why does the server, and not JavaScript, choose morning, day or evening?
+3. What does the plant do without JavaScript, and why?
+
+> [!success]- Answers
+> 1. The browser has to calculate and paint every shape in an SVG, twice here and with a blur. A WebP is already painted; it only has to be shown.
+> 2. The colour is then in the HTML before the first paint. JavaScript would change it afterwards, and the visitor would see a flash.
+> 3. It stands still. Only `landing.js` writes `data-motion`, and without the script there is no Pause button either, so nothing should move.

@@ -134,3 +134,4 @@ General concepts and web theory are explained once, elsewhere in the vault. The 
 - 2026-11-16: **Real photos in the landing collage** (`2ae9cf6`): Goldie and Monty now use Wikimedia Commons photos (CC BY-SA, credited on About); the collage cards float. Week 16 step 16.3.
 - 2026-11-16: **Leafy side margins** on the landing page (`0e393be`): my two leaf-pattern images fill the left and right margins from 1200 px wide, fading towards the content. Week 16 step 16.3.
 - 2026-11-16: Leafy side margins **removed** (revert `ab7fd31`): did not look good.
+- 2026-12-24: **UI upgrade, Phase 1** (branch `feature/ui-living-plants`, `a935e67` to `3820163`, not pushed): new palette and Yaldevi font, windowsill landing page with Pause motion, page and popup transitions, real story entry beside Sign up. Landing Lighthouse mobile 84 → 97. Next: Phase 2, living plant drawings. Week 16 step 16.4; new lesson [[02.08 Native CSS Motion and Page Transitions]].
