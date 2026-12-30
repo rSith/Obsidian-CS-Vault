@@ -4,7 +4,7 @@ tags: [marketmind]
 
 # MarketMind AI
 
-**Current lesson:** [[1.1 Why the simple way of reading a PDF fails]]
+**Current lesson:** 1.2 Printed text to numbers (not started)
 
 Words: [[Glossary]]
 
@@ -21,7 +21,7 @@ Words: [[Glossary]]
 - [ ] 0.7 A first web page (later, with Stage 4)
 
 ## Stage 1. Numbers we can trust
-- [ ] [[1.1 Why the simple way of reading a PDF fails]]
+- [x] [[1.1 Why the simple way of reading a PDF fails]]
 - [ ] 1.2 Printed text to numbers
 - [ ] 1.3 A number that knows where it came from
 - [ ] 1.4 to 1.7 Reading the statements
