@@ -4,7 +4,7 @@ tags: [marketmind]
 
 # MarketMind AI
 
-**Current lesson:** [[0.6a Writing down figures by hand]]
+**Current lesson:** [[1.1 Why the simple way of reading a PDF fails]]
 
 Words: [[Glossary]]
 
@@ -16,12 +16,12 @@ Words: [[Glossary]]
 - [x] [[0.4b Lists, dictionaries, if and for]]
 - [x] [[0.4c Functions and imports]]
 - [x] [[0.5 Reading a company's accounts]]
-- [ ] [[0.6a Writing down figures by hand]]
-- [ ] 0.6b Choosing and reading three real reports
-- [ ] 0.7 A first web page
+- [ ] [[0.6a Writing down figures by hand]] (file not typed yet)
+- [ ] 0.6b Choosing and reading three real reports (later, needed by 1.16)
+- [ ] 0.7 A first web page (later, with Stage 4)
 
 ## Stage 1. Numbers we can trust
-- [ ] 1.1 Why the simple way of reading a PDF fails
+- [ ] [[1.1 Why the simple way of reading a PDF fails]]
 - [ ] 1.2 Printed text to numbers
 - [ ] 1.3 A number that knows where it came from
 - [ ] 1.4 to 1.7 Reading the statements
