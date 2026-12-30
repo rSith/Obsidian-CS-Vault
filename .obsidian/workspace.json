@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "05. Projects/MarketMind AI/Lessons/0.4b Lists, dictionaries, if and for.md",
+                "file": "05. Projects/MarketMind AI/Lessons/0.4c Functions and imports.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "0.4b Lists, dictionaries, if and for"
+              "title": "0.4c Functions and imports"
             }
           }
         ],
@@ -223,6 +223,9 @@
   },
   "active": "8211afaf711465df",
   "lastOpenFiles": [
+    "05. Projects/MarketMind AI/Lessons/0.5 Reading a company's accounts.md",
+    "05. Projects/MarketMind AI/Lessons/0.4b Lists, dictionaries, if and for.md",
+    "05. Projects/MarketMind AI/Lessons/0.4c Functions and imports.md",
     "05. Projects/MarketMind AI/Lessons/0.4a Text and numbers in Python.md",
     "05. Projects/MarketMind AI/Lessons/0.3 Git and GitHub.md",
     "05. Projects/MarketMind AI/Lessons/0.2 Tools.md",
@@ -257,9 +260,6 @@
     "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.07 Web Services, XML and JSON.md",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.09 SPA, AJAX and Custom Development.md",
     "02. University/CMIS 3124 - Web Designing & E-Commerce/01. Lessons/02. Web Architecture and Development/02.06 Client-Server and Three-Tier Architecture.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.5 - B+ Tree Structure and Operations.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.4 - Index Maintenance and B-Tree Range Queries.md",
-    "02. University/CMIS 3153 - Advanced Database Systems/Past Papers/02. Indexing Structures/PP 02.3 - Multilevel Indexes and Static vs Dynamic Trees.md",
     "03. Self-Study/ML Specialization/_assets/c1w1_supervised_vs_unsupervised.png",
     "03. Self-Study/ML Specialization/_assets/c1w1_linear_regression_model.png",
     "03. Self-Study/ML Specialization/_assets/c1w1_learning_rate.png",

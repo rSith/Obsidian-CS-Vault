@@ -4,7 +4,7 @@ tags: [marketmind]
 
 # MarketMind AI
 
-**Current lesson:** [[0.4c Functions and imports]]
+**Current lesson:** [[0.6a Writing down figures by hand]]
 
 Words: [[Glossary]]
 
@@ -14,9 +14,10 @@ Words: [[Glossary]]
 - [x] [[0.3 Git and GitHub]]
 - [x] [[0.4a Text and numbers in Python]]
 - [x] [[0.4b Lists, dictionaries, if and for]]
-- [ ] [[0.4c Functions and imports]]
-- [ ] 0.5 Reading a company's accounts
-- [ ] 0.6 Reading the Sample Foods report by hand, then three real reports
+- [x] [[0.4c Functions and imports]]
+- [x] [[0.5 Reading a company's accounts]]
+- [ ] [[0.6a Writing down figures by hand]]
+- [ ] 0.6b Choosing and reading three real reports
 - [ ] 0.7 A first web page
 
 ## Stage 1. Numbers we can trust
